@@ -1,0 +1,10 @@
+services:
+  geoforge:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      WORKSPACE: /srv/workspace
+      MAX_UPLOAD_MB: 250
+    volumes:
+      - ./workspace:/srv/workspace
