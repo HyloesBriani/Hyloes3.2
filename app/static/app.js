@@ -1,12 +1,14 @@
 const $=id=>document.getElementById(id);let data=[],chosen=null,vector=null,raster=null,viewer=null,baseLayers={},geojsonLayer=null;
+const isGitHubPages=location.hostname.endsWith('github.io');
 const map=L.map('map').setView([0,0],2);
 baseLayers.street=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 baseLayers.satellite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'});
 baseLayers.terrain=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenTopoMap'});
 function log(s){$('console').innerHTML=`<p>● ${s}</p>`+$('console').innerHTML}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function req(url,opt){let r=await fetch(url,opt);if(!r.ok){let e=await r.json().catch(()=>({detail:r.statusText}));throw Error(e.detail||r.statusText)}return r}
+async function req(url,opt){if(isGitHubPages)throw Error('Data processing requires the local GeoForge server. This GitHub Pages build is a frontend preview.');let r=await fetch(url,opt);if(!r.ok){let e=await r.json().catch(()=>({detail:r.statusText}));throw Error(e.detail||r.statusText)}return r}
 async function refresh(){
+ if(isGitHubPages){$('count').textContent='0';$('layers').innerHTML='No server layers in Pages preview.';$('outputs').innerHTML='Local analysis outputs appear here.';log('GitHub Pages preview — start the local server for uploads and GIS processing.');return}
  data=await(await req('/api/layers')).json();$('count').textContent=data.length;
  $('layers').innerHTML=data.map(x=>`<div class="layer ${x.id===chosen?'selected':''}" data-id="${x.id}"><span>${esc(x.name)}</span><span class="tag">${x.kind.toUpperCase()}</span></div>`).join('')||'No layers yet.';
  $('layer').innerHTML='<option value="">Choose layer</option>'+data.map(x=>`<option value="${x.id}" ${x.id===chosen?'selected':''}>${esc(x.name)}</option>`).join('');
