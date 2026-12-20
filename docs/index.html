@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoForge GIS | Spatial Intelligence</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Widgets/widgets.css"></head><body>
+<header><div class="logo">G</div><div><b>GEOFORGE</b><small>SPATIAL INTELLIGENCE WORKBENCH</small></div><span class="status">● LOCAL WORKSPACE</span></header>
+<div class="layout"><aside>
+<section><h3>IMPORT DATA</h3><label class="drop" id="drop">＋<b>Drop files or browse</b><small>GeoTIFF · GeoJSON · Shapefile ZIP · GPKG</small><input id="file" type="file" accept=".tif,.tiff,.geojson,.json,.zip,.gpkg,.shp"></label><p id="uploadMsg" class="muted">Upload satellite imagery, DEMs or vector layers.</p></section>
+<section><h3>LAYERS <span id="count">0</span></h3><div id="layers" class="muted">No layers yet.</div></section>
+<section><h3>SPATIAL TOOLBOX</h3><label>Input layer</label><select id="layer"><option value="">Choose layer</option></select><label>Operation</label><select id="op">
+<optgroup label="Raster / terrain"><option value="ndvi">NDVI vegetation index</option><option value="ndwi">NDWI water index</option><option value="ndbi">NDBI built-up index</option><option value="savi">SAVI soil-adjusted vegetation</option><option value="evi">EVI enhanced vegetation</option><option value="pca">Principal component analysis</option><option value="unsupervised_classification">Unsupervised classification</option><option value="change_detection">Multi-date change detection</option><option value="slope">Slope</option><option value="aspect">Aspect</option><option value="hillshade">Hillshade</option><option value="reclassify">Threshold reclassification</option><option value="clip_raster">Clip raster by polygon</option></optgroup>
+<optgroup label="Vector / overlay"><option value="buffer">Buffer</option><option value="reproject">Reproject CRS</option><option value="dissolve">Dissolve</option><option value="area_length">Area and length</option><option value="clip">Clip by polygon</option><option value="intersection">Intersection</option><option value="union">Union</option><option value="spatial_join">Spatial join</option></optgroup></select><div id="params"></div><button id="run">Run analysis ↗</button><p id="jobMsg" class="muted"></p></section>
+<section><h3>CADASTRAL SURVEY & ADJUSTMENT</h3>
+<label>Traverse parcel ID</label><input id="parcelId" value="PARCEL-001">
+<label>Projected CRS</label><input id="surveyCrs" value="EPSG:32737">
+<div class="two"><div><label>Start easting</label><input id="startE" type="number" value="500000"></div><div><label>Start northing</label><input id="startN" type="number" value="10000000"></div></div>
+<label>Traverse legs (JSON)</label><textarea id="traverseJson" rows="6">[
+ {"to":"P1","distance":100,"bearing_deg":90},
+ {"to":"P2","distance":80,"bearing_deg":180},
+ {"to":"P3","distance":100,"bearing_deg":270},
+ {"to":"START","distance":80,"bearing_deg":0}
+]</textarea>
+<button id="traverseRun" class="secondary">Adjust closed traverse</button><p id="traverseMsg" class="muted"></p>
+<div class="divider"></div><label>Least-squares network (JSON)</label><textarea id="networkJson" rows="8">{
+ "points":{"A":[500000,100000],"B":[500100,100000],"C":[500100,100100]},
+ "fixed_points":["A"],
+ "observations":[
+  {"type":"distance","from":"A","to":"B","value":100.02,"sigma":0.02},
+  {"type":"distance","from":"B","to":"C","value":100.01,"sigma":0.02},
+  {"type":"distance","from":"A","to":"C","value":141.40,"sigma":0.03},
+  {"type":"azimuth","from":"A","to":"B","value":90,"sigma":0.02},
+  {"type":"azimuth","from":"B","to":"C","value":0,"sigma":0.02}
+ ]
+}</textarea>
+<button id="networkRun" class="secondary">Run least-squares adjustment</button><p id="networkMsg" class="muted"></p>
+<label>Parcel polygon layer for quality checks</label><select id="parcelLayer"><option value="">Choose vector layer</option></select><button id="qualityRun" class="secondary">Run parcel geometry QA</button><p id="qualityMsg" class="muted"></p>
+</section>
+<section><h3>ZONAL STATISTICS</h3><label>Raster layer</label><select id="zoneRaster"><option value="">Choose raster</option></select><label>Zone polygons</label><select id="zoneVector"><option value="">Choose vector</option></select><button id="zoneRun" class="secondary">Calculate zonal stats</button><p id="zoneMsg" class="muted"></p></section>
+<section><h3>EXPORT CENTER</h3><div id="outputs" class="muted">Your results will appear here.</div></section>
+</aside><main><div class="toolbar"><div><small>MAP CANVAS</small><h1>Explore your geography.</h1></div><nav><button class="active" data-view="2d">2D MAP</button><button data-view="3d">3D GLOBE</button></nav></div>
+<div class="mapbox"><div id="map"></div><div id="globe" class="hide"></div><div class="coords" id="coords">Move over map to inspect coordinates</div><div class="maptools"><button id="baseStreet" class="active">STREET</button><button id="baseSatellite">SATELLITE</button><button id="baseTerrain">TERRAIN</button></div></div>
+<div class="lower"><section><h3>LAYER INSPECTOR <button id="statsBtn" class="tiny">STATISTICS</button></h3><div id="inspect" class="muted">Select a layer to inspect metadata and statistics.</div></section><section><h3>ACTIVITY CONSOLE</h3><div id="console" class="muted">GeoForge ready. Import a dataset to begin.</div></section></div>
+</main></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Cesium.js"></script><script src="./app.js"></script></body></html>
