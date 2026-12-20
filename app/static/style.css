@@ -1,17 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap');
 
 :root {
-  --ink: #09090d;
-  --ink-2: #0e0e16;
-  --surface: rgba(21, 20, 31, .94);
-  --surface-2: #1b1926;
-  --line: rgba(221, 214, 255, .13);
-  --text: #f4f1ff;
-  --muted: #9692a8;
-  --acid: #d9ff43;
-  --coral: #ff6856;
-  --violet: #9b8cff;
-  --cyan: #61e6df;
+  --ink: #050909;
+  --ink-2: #071012;
+  --surface: rgba(8, 24, 25, .96);
+  --surface-2: #102526;
+  --line: rgba(112, 226, 211, .16);
+  --text: #edfafa;
+  --muted: #91aaa9;
+  --acid: #55d6a5;
+  --coral: #19a99a;
+  --violet: #50c7bd;
+  --cyan: #62eee1;
   --mono: "DM Mono", "Cascadia Mono", Consolas, monospace;
   --sans: "Manrope", "Segoe UI", sans-serif;
 }
@@ -24,7 +24,7 @@ body {
   overflow: hidden;
   color: var(--text);
   background:
-    radial-gradient(circle at 72% 18%, rgba(155, 140, 255, .09), transparent 29%),
+    radial-gradient(circle at 72% 18%, rgba(49, 211, 190, .10), transparent 29%),
     var(--ink);
   font: 13px/1.45 var(--sans);
 }
@@ -51,8 +51,8 @@ header::after {
   bottom: -1px;
   width: 26%;
   height: 1px;
-  background: linear-gradient(90deg, var(--coral), var(--violet), transparent);
-  box-shadow: 0 0 12px rgba(155, 140, 255, .7);
+  background: linear-gradient(90deg, var(--coral), var(--cyan), transparent);
+  box-shadow: 0 0 12px rgba(98, 238, 225, .55);
 }
 
 header .logo {
@@ -131,7 +131,7 @@ h3::before {
   width: 5px;
   height: 5px;
   background: var(--coral);
-  box-shadow: 0 0 9px var(--coral);
+  box-shadow: 0 0 9px var(--cyan);
   transform: rotate(45deg);
 }
 
@@ -167,7 +167,7 @@ textarea {
 
 input:focus, select:focus, textarea:focus {
   border-color: var(--violet);
-  box-shadow: 0 0 0 3px rgba(155, 140, 255, .12);
+  box-shadow: 0 0 0 3px rgba(80, 199, 189, .14);
 }
 
 .muted { color: var(--muted); font-size: 11px; }
@@ -180,11 +180,11 @@ aside p.muted { margin: 9px 0 0; }
   align-items: center;
   justify-content: center;
   margin: 0;
-  border: 1px dashed rgba(217, 255, 67, .52);
+  border: 1px dashed rgba(85, 214, 165, .55);
   border-radius: 8px;
   background:
-    linear-gradient(135deg, rgba(217,255,67,.07), transparent 50%),
-    rgba(217,255,67,.025);
+    linear-gradient(135deg, rgba(85,214,165,.09), transparent 50%),
+    rgba(85,214,165,.025);
   cursor: pointer;
   text-align: center;
   color: var(--acid);
@@ -216,7 +216,7 @@ aside p.muted { margin: 9px 0 0; }
 .secondary {
   background: transparent;
   color: var(--violet);
-  border: 1px solid rgba(155, 140, 255, .55);
+  border: 1px solid rgba(80, 199, 189, .55);
 }
 
 .layer {
@@ -234,7 +234,7 @@ aside p.muted { margin: 9px 0 0; }
 
 .layer.selected {
   border-color: var(--acid);
-  background: rgba(217,255,67,.06);
+  background: rgba(85,214,165,.08);
   box-shadow: inset 3px 0 var(--acid);
 }
 
@@ -258,8 +258,8 @@ main {
   justify-content: space-between;
   padding: 10px 18px;
   background:
-    linear-gradient(90deg, rgba(155,140,255,.08), transparent 45%),
-    rgba(14,14,22,.96);
+    linear-gradient(90deg, rgba(49,211,190,.09), transparent 45%),
+    rgba(7,16,18,.97);
   border-bottom: 1px solid var(--line);
 }
 
@@ -370,7 +370,7 @@ pre {
   white-space: pre-wrap;
   max-height: 180px;
   overflow: auto;
-  background: #09090d;
+  background: #050909;
   padding: 9px;
   border: 1px solid var(--line);
   border-radius: 5px;
